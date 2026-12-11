@@ -1,5 +1,9 @@
 {
   "plugins": {
+    "base16-nvim": {
+      "rev": "9c56a279357d39b8d2f07089d925ee9914572ba5",
+      "src": "https://github.com/RRethy/base16-nvim"
+    },
     "claude-code.nvim": {
       "rev": "55c0cb59828fbc3bec744288286a46f5d5750b83",
       "src": "https://github.com/greggh/claude-code.nvim"
@@ -47,6 +51,10 @@
     "plenary.nvim": {
       "rev": "74b06c6c75e4eeb3108ec01852001636d85a932b",
       "src": "https://github.com/nvim-lua/plenary.nvim"
+    },
+    "rex-themes": {
+      "rev": "ffdd3d48a542e6d439ad53608b612573639b85eb",
+      "src": "https://github.com/rawnly/rex-themes"
     },
     "vesper.nvim": {
       "rev": "2e61eeb4abad393bb00d6ad12df6f13e8b9055c6",

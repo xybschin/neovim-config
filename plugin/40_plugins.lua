@@ -181,12 +181,14 @@ later(function() add({ 'https://github.com/rafamadriz/friendly-snippets' }) end)
 
 -- Color scheme ===============================================================
 
--- 'koda.nvim' - the color scheme used by this config.
+-- 'rex-themes' - Rex color schemes, with 'roasted-umber' used by this config.
 -- See 'plugin/30_mini.lua' for 'mini.hues' based alternatives.
 now(function()
-  add({ 'https://github.com/oskarnurm/koda.nvim.git' })
-  require('koda').setup()
-  vim.cmd('colorscheme koda')
+  add({
+    'https://github.com/RRethy/base16-nvim',
+    'https://github.com/rawnly/rex-themes',
+  })
+  require('rex-themes').setup({ theme = 'roasted-umber' })
 end)
 
 -- File explorer ==============================================================
@@ -224,7 +226,7 @@ end)
 -- end)
 
 -- Beautiful, usable, well maintained color schemes outside of 'mini.nvim' and
--- have full support of its highlight groups. Use if you don't like 'koda'
+-- have full support of its highlight groups. Use if you don't like 'rex-themes'
 -- enabled in 'plugin/40_plugins.lua' or 'mini.hues' ones in 'plugin/30_mini.lua'.
 -- Config.now(function()
 --  -- Install only those that you need

@@ -27,7 +27,7 @@
 local now, now_if_args, later = Config.now, Config.now_if_args, Config.later
 
 -- Step one ===================================================================
--- The active color scheme is 'koda', enabled in 'plugin/40_plugins.lua'.
+-- The active color scheme is 'rex-roasted-umber', enabled in 'plugin/40_plugins.lua'.
 --
 -- See also:
 -- - `:h mini.nvim-color-schemes` - list of other color schemes
