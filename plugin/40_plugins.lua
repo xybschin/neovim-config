@@ -38,56 +38,62 @@ local now, now_if_args, later = Config.now, Config.now_if_args, Config.later
 --   with `:TSInstall <language>`. Be sure to have necessary system dependencies
 --   (see MiniMax README section for software requirements).
 now_if_args(function()
-  -- Define hook to update tree-sitter parsers after plugin is updated
-  local ts_update = function() vim.cmd('TSUpdate') end
-  Config.on_packchanged('nvim-treesitter', { 'update' }, ts_update, ':TSUpdate')
+	-- Define hook to update tree-sitter parsers after plugin is updated
+	local ts_update = function()
+		vim.cmd("TSUpdate")
+	end
+	Config.on_packchanged("nvim-treesitter", { "update" }, ts_update, ":TSUpdate")
 
-  add({
-    'https://github.com/nvim-treesitter/nvim-treesitter',
-    'https://github.com/nvim-treesitter/nvim-treesitter-textobjects',
-  })
+	add({
+		"https://github.com/nvim-treesitter/nvim-treesitter",
+		"https://github.com/nvim-treesitter/nvim-treesitter-textobjects",
+	})
 
-  -- Define languages which will have parsers installed and auto enabled
-  -- After changing this, restart Neovim once to install necessary parsers. Wait
-  -- for the installation to finish before opening a file for added language(s).
-  local languages = {
-    -- These are already pre-installed with Neovim. Used as an example.
-    'lua',
-    'vimdoc',
-    'markdown',
-    -- These need 'tree-sitter' CLI + a C compiler to build (see 'nvim.nix')
-    'nix',
-    'typescript',
-    'javascript',
-    'c_sharp',
-    'tsx',
-    'jsx',
-    'css',
-    'rust',
-    'go',
-    'python',
-    'dockerfile',
-    -- Add here more languages with which you want to use tree-sitter
-    -- To see available languages:
-    -- - Execute `:=require('nvim-treesitter').get_available()`
-    -- - Visit 'SUPPORTED_LANGUAGES.md' file at
-    --   https://github.com/nvim-treesitter/nvim-treesitter/blob/main
-  }
-  local isnt_installed = function(lang)
-    return #vim.api.nvim_get_runtime_file('parser/' .. lang .. '.*', false) == 0
-  end
-  local to_install = vim.tbl_filter(isnt_installed, languages)
-  if #to_install > 0 then require('nvim-treesitter').install(to_install) end
+	-- Define languages which will have parsers installed and auto enabled
+	-- After changing this, restart Neovim once to install necessary parsers. Wait
+	-- for the installation to finish before opening a file for added language(s).
+	local languages = {
+		-- These are already pre-installed with Neovim. Used as an example.
+		"lua",
+		"vimdoc",
+		"markdown",
+		-- These need 'tree-sitter' CLI + a C compiler to build (see 'nvim.nix')
+		"nix",
+		"typescript",
+		"javascript",
+		"c_sharp",
+		"tsx",
+		"jsx",
+		"css",
+		"rust",
+		"go",
+		"python",
+		"dockerfile",
+		-- Add here more languages with which you want to use tree-sitter
+		-- To see available languages:
+		-- - Execute `:=require('nvim-treesitter').get_available()`
+		-- - Visit 'SUPPORTED_LANGUAGES.md' file at
+		--   https://github.com/nvim-treesitter/nvim-treesitter/blob/main
+	}
+	local isnt_installed = function(lang)
+		return #vim.api.nvim_get_runtime_file("parser/" .. lang .. ".*", false) == 0
+	end
+	local to_install = vim.tbl_filter(isnt_installed, languages)
+	if #to_install > 0 then
+		require("nvim-treesitter").install(to_install)
+	end
 
-  -- Enable tree-sitter after opening a file for a target language
-  local filetypes = {}
-  for _, lang in ipairs(languages) do
-    for _, ft in ipairs(vim.treesitter.language.get_filetypes(lang)) do
-      table.insert(filetypes, ft)
-    end
-  end
-  local ts_start = function(ev) vim.treesitter.start(ev.buf) end
-  Config.new_autocmd('FileType', filetypes, ts_start, 'Start tree-sitter')
+	-- Enable tree-sitter after opening a file for a target language
+	local filetypes = {}
+	for _, lang in ipairs(languages) do
+		for _, ft in ipairs(vim.treesitter.language.get_filetypes(lang)) do
+			table.insert(filetypes, ft)
+		end
+	end
+	local ts_start = function(ev)
+		vim.treesitter.start(ev.buf)
+	end
+	Config.new_autocmd("FileType", filetypes, ts_start, "Start tree-sitter")
 end)
 
 -- Language servers ===========================================================
@@ -109,21 +115,21 @@ end)
 -- Troubleshooting:
 -- - Run `:checkhealth vim.lsp` to see potential issues.
 now_if_args(function()
-  add({ 'https://github.com/neovim/nvim-lspconfig' })
+	add({ "https://github.com/neovim/nvim-lspconfig" })
 
-  -- Use `:h vim.lsp.enable()` to automatically enable language server based on
-  -- the rules provided by 'nvim-lspconfig'.
-  -- Use `:h vim.lsp.config()` or 'after/lsp/' directory to configure servers.
-  vim.lsp.enable({
-    'lua_ls',
-    'omnisharp',
-    'bashls',
-    'nil_ls',
-    'docker_language_server',
-    'gopls',
-    'ts_ls',
-    'tailwindcss',
-  })
+	-- Use `:h vim.lsp.enable()` to automatically enable language server based on
+	-- the rules provided by 'nvim-lspconfig'.
+	-- Use `:h vim.lsp.config()` or 'after/lsp/' directory to configure servers.
+	vim.lsp.enable({
+		"lua_ls",
+		"omnisharp",
+		"bashls",
+		"nil_ls",
+		"docker_language_server",
+		"gopls",
+		"ts_ls",
+		"tailwindcss",
+	})
 end)
 
 -- Formatting =================================================================
@@ -135,37 +141,37 @@ end)
 -- The 'stevearc/conform.nvim' plugin is a good and maintained solution for easier
 -- formatting setup.
 later(function()
-  add({ 'https://github.com/stevearc/conform.nvim' })
+	add({ "https://github.com/stevearc/conform.nvim" })
 
-  -- See also:
-  -- - `:h Conform`
-  -- - `:h conform-options`
-  -- - `:h conform-formatters`
-  require('conform').setup({
-    default_format_opts = {
-      -- Allow formatting from LSP server if no dedicated formatter is available
-      lsp_format = 'fallback',
-    },
-    -- Format on save, falling back to LSP if no dedicated formatter is available
-    format_on_save = {
-      timeout_ms = 500,
-      lsp_format = 'fallback',
-    },
-    -- Map of filetype to formatters
-    -- Make sure that necessary CLI tool is available
-    formatters_by_ft = {
-      lua = { 'stylua' },
-      sh = { 'beautysh' },
-      yaml = { 'yamlfmt' },
-      json = { 'prettier' },
-      javascript = { 'prettier' },
-      javascriptreact = { 'prettier' },
-      typescript = { 'prettier' },
-      typescriptreact = { 'prettier' },
-      go = { 'gofmt', 'goimports' },
-      nix = { 'nixfmt' },
-    },
-  })
+	-- See also:
+	-- - `:h Conform`
+	-- - `:h conform-options`
+	-- - `:h conform-formatters`
+	require("conform").setup({
+		default_format_opts = {
+			-- Allow formatting from LSP server if no dedicated formatter is available
+			lsp_format = "fallback",
+		},
+		-- Format on save, falling back to LSP if no dedicated formatter is available
+		format_on_save = {
+			timeout_ms = 500,
+			lsp_format = "fallback",
+		},
+		-- Map of filetype to formatters
+		-- Make sure that necessary CLI tool is available
+		formatters_by_ft = {
+			lua = { "stylua" },
+			sh = { "beautysh" },
+			yaml = { "yamlfmt" },
+			json = { "prettier" },
+			javascript = { "prettier" },
+			javascriptreact = { "prettier" },
+			typescript = { "prettier" },
+			typescriptreact = { "prettier" },
+			go = { "gofmt", "goimports" },
+			nix = { "nixfmt" },
+		},
+	})
 end)
 
 -- Snippets ===================================================================
@@ -177,37 +183,41 @@ end)
 -- snippet files. They are organized in 'snippets/' directory (mostly) per language.
 -- 'mini.snippets' is designed to work with it as seamlessly as possible.
 -- See `:h MiniSnippets.gen_loader.from_lang()`.
-later(function() add({ 'https://github.com/rafamadriz/friendly-snippets' }) end)
+later(function()
+	add({ "https://github.com/rafamadriz/friendly-snippets" })
+end)
 
 -- Color scheme ===============================================================
 
 -- 'rex-themes' - Rex color schemes, with 'roasted-umber' used by this config.
 -- See 'plugin/30_mini.lua' for 'mini.hues' based alternatives.
 now(function()
-  add({
-    'https://github.com/RRethy/base16-nvim',
-    'https://github.com/rawnly/rex-themes',
-  })
-  require('rex-themes').setup({ theme = 'roasted-umber' })
+	add({
+		"https://github.com/oskarnurm/koda.nvim",
+		"https://github.com/RRethy/base16-nvim",
+		"https://github.com/rawnly/rex-themes",
+	})
+	require("rex-themes").setup({ theme = "roasted-umber" })
+	vim.cmd("colorscheme koda-dark")
 end)
 
 -- File explorer ==============================================================
 
 -- 'dired.nvim' - directory browser used by `<Leader>ed`, `<Leader>ef`, and `:Ex`.
 now(function()
-  add({
-    'https://github.com/X3eRo0/dired.nvim',
-    'https://github.com/MunifTanjim/nui.nvim',
-  })
+	add({
+		"https://github.com/X3eRo0/dired.nvim",
+		"https://github.com/MunifTanjim/nui.nvim",
+	})
 
-  require('dired').setup({
-    path_separator = '/',
-    show_banner = false,
-    show_icons = false,
-    show_hidden = true,
-    show_dot_dirs = true,
-    show_colors = true,
-  })
+	require("dired").setup({
+		path_separator = "/",
+		show_banner = false,
+		show_icons = false,
+		show_hidden = true,
+		show_dot_dirs = true,
+		show_colors = true,
+	})
 end)
 
 -- Honorable mentions =========================================================
