@@ -220,6 +220,11 @@ now(function()
 	})
 end)
 
+now(function()
+	add({ "https://github.com/rawnly/rex.nvim" })
+	require("rex-nvim").setup()
+end)
+
 -- Honorable mentions =========================================================
 
 -- 'mason-org/mason.nvim' (a.k.a. "Mason") is a great tool (package manager) for
